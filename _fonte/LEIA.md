@@ -3,8 +3,8 @@
 - Fonte: `base.html` (esboço aprovado, PT) + `traducoes.py` (EN, FR, ES e políticas de privacidade).
 - Gerar: `python3 _fonte/gerar.py` → `index.html`, `en/`, `fr/`, `es/`, `img/`, `sitemap.xml`, `robots.txt`.
 - Para mudar um texto: muda em `base.html` e a linha correspondente em `traducoes.py`; o gerador falha se algum texto PT deixar de existir.
-- Domínio: quintadocirco.pt (`CNAME` (repositório próprio postigodigital-cmd/QuintaDoCirco, GitHub Pages, desde 29/12)).
-- Pré-visualização: https://demo.postigodigital.pt/quinta-do-circo-site/ (os links de partilha e o canonical já apontam para quintadocirco.pt).
+- Domínio: quintadocirco.com (`CNAME` (repositório próprio postigodigital-cmd/QuintaDoCirco, GitHub Pages, desde 29/12)).
+- Pré-visualização: https://demo.postigodigital.pt/quinta-do-circo-site/ (os links de partilha e o canonical já apontam para quintadocirco.com).
 
 ## Melhorias de 29/12 (vindas dos modelos, `_modelo/DESIGN.md` §8)
 - Ouvir a página (voz do próprio aparelho) e Parar o movimento, em cima da fotografia, à esquerda.

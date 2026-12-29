@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera o site final da Quinta do Circo (PT, EN, FR, ES) a partir de _fonte/base.html.
 
-Uso: python3 quinta-do-circo-site/_fonte/gerar.py
+Uso: python3 _fonte/gerar.py
 A fonte é o esboço aprovado (PT). Cada língua é uma lista de substituições exatas;
 o script falha se algum texto não for encontrado, para nada ficar por traduzir.
 """
@@ -10,7 +10,7 @@ from traducoes import LINGUAS, PRIV
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(AQUI)
-DOMINIO = 'https://quintadocirco.pt'
+DOMINIO = 'https://quintadocirco.com'
 PASTA = {'pt': '', 'en': 'en/', 'fr': 'fr/', 'es': 'es/'}
 HTML_LANG = {'pt': 'pt-PT', 'en': 'en', 'fr': 'fr', 'es': 'es'}
 OG_LOCALE = {'pt': 'pt_PT', 'en': 'en_GB', 'fr': 'fr_FR', 'es': 'es_ES'}
@@ -152,17 +152,17 @@ def main():
     os.makedirs(img, exist_ok=True)
     usadas = set(re.findall(r'img/([a-z0-9-]+\.(?:jpg|png))', base)) - {'logo-168.png', 'piscina-m.jpg'} | {'logo.png'}
     for f in usadas:
-        shutil.copy2(os.path.join(SITE, '..', 'quinta-do-circo', 'img', f), os.path.join(img, f))
+        shutil.copy2(os.path.join(AQUI, 'originais', f), os.path.join(img, f))
     from PIL import Image
     # fotografias mais leves (só na cópia do site): JPEG progressivo, qualidade 76
     for f in usadas:
         if f.endswith('.jpg'):
-            im = Image.open(os.path.join(SITE, '..', 'quinta-do-circo', 'img', f))
+            im = Image.open(os.path.join(AQUI, 'originais', f))
             im.convert('RGB').save(os.path.join(img, f), 'JPEG', quality=76, optimize=True, progressive=True)
     logo = Image.open(os.path.join(img, 'logo.png')).convert('RGBA')
     logo.resize((48, 48), Image.LANCZOS).save(os.path.join(img, 'favicon.png'))
     # fotografia do topo para telemóvel: recorte vertical da mesma foto, sem perder resolução
-    fp = Image.open(os.path.join(SITE, '..', 'quinta-do-circo', 'img', 'piscina.jpg')).convert('RGB')
+    fp = Image.open(os.path.join(AQUI, 'originais', 'piscina.jpg')).convert('RGB')
     w, h = fp.size; cw = int(h * 0.75); x0 = int((w - cw) * 0.38)
     fp.crop((x0, 0, x0 + cw, h)).save(os.path.join(img, 'piscina-m.jpg'), 'JPEG', quality=74, optimize=True, progressive=True)
     logo.resize((168, 168), Image.LANCZOS).save(os.path.join(img, 'logo-168.png'), optimize=True)
@@ -178,7 +178,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
     open(os.path.join(SITE, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMINIO}/sitemap.xml\n')
-    open(os.path.join(SITE, 'CNAME.final'), 'w').write('quintadocirco.pt\n')
+    open(os.path.join(SITE, 'CNAME'), 'w').write('quintadocirco.com\n')
     print('ok:', ', '.join(LINGUAS))
 
 
