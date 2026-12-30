@@ -177,6 +177,7 @@ TABELA = [
     ('title="Ouvir a página"', 'title="Listen to this page"', 'title="Écouter la page"', 'title="Escuchar la página"'),
     ('title="Parar o movimento"', 'title="Pause the motion"', 'title="Arrêter le mouvement"', 'title="Parar el movimiento"'),
     ('aria-label="Opinião anterior"', 'aria-label="Previous review"', 'aria-label="Avis précédent"', 'aria-label="Opinión anterior"'),
+    ('data-on="Pausar as opiniões" data-off="Retomar as opiniões" aria-label="Pausar as opiniões" title="Pausar as opiniões"', 'data-on="Pause the reviews" data-off="Play the reviews" aria-label="Pause the reviews" title="Pause the reviews"', 'data-on="Mettre les avis en pause" data-off="Relancer les avis" aria-label="Mettre les avis en pause" title="Mettre les avis en pause"', 'data-on="Pausar las opiniones" data-off="Reanudar las opiniones" aria-label="Pausar las opiniones" title="Pausar las opiniones"'),
     ('aria-label="Opinião seguinte"', 'aria-label="Next review"', 'aria-label="Avis suivant"', 'aria-label="Opinión siguiente"'),
     # reservar
     ('Reserve diretamente connosco.', 'Book directly with us.', 'Réservez directement chez nous.', 'Reserve directamente con nosotros.'),

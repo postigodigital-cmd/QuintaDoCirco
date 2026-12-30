@@ -155,7 +155,7 @@ h2{font:400 clamp(30px,4.4vw,46px)/1.1 var(--serif);color:var(--verde);margin:12
 .top-op{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .nb{background:#003b95;color:#fff;font:700 26px var(--sans);border-radius:12px 12px 12px 0;padding:10px 14px}
 .top-op b{font:400 24px var(--serif);color:var(--verde);display:block}.top-op span{font-size:14px;color:var(--suave)}
-.ops{display:flex;gap:14px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}.ops::-webkit-scrollbar{display:none}.ops blockquote{flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start;margin:0}.carr-n{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}.cb{width:44px;height:44px;border-radius:50%;border:1px solid #d9cfbd;background:#fff;color:var(--verde);font:400 26px/1 var(--sans);cursor:pointer}.top-op .nb.nb-g{background:#fff;color:var(--verde);border:1px solid #d9cfbd;margin-left:14px}@media(prefers-reduced-motion:reduce){.ops{scroll-behavior:auto}}
+.ops{display:flex;gap:14px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}.ops::-webkit-scrollbar{display:none}.ops blockquote{flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start;margin:0}.carr-n{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}.cb{width:44px;height:44px;border-radius:50%;border:1px solid #d9cfbd;background:#fff;color:var(--verde);font:400 26px/1 var(--sans);cursor:pointer}.cb-p{display:inline-flex;align-items:center;justify-content:center}.cb-p svg{width:18px;height:18px;fill:currentColor}.cb-p .ic-pl,.cb-p[aria-pressed="true"] .ic-pa{display:none}.cb-p[aria-pressed="true"] .ic-pl{display:block}.top-op .nb.nb-g{background:#fff;color:var(--verde);border:1px solid #d9cfbd;margin-left:14px}@media(prefers-reduced-motion:reduce){.ops{scroll-behavior:auto}}
 .ops blockquote{background:#fff;border:1px solid #e8dfcf;border-radius:16px;padding:22px;font:400 17px/1.55 var(--serif);color:#34352c}
 .ops cite{display:block;margin-top:12px;font:600 13px var(--sans);font-style:normal;color:var(--suave)}
 @media(max-width:860px){.ops blockquote{flex-basis:86%}.carr-n{justify-content:flex-start}.top-op .nb.nb-g{margin-left:0}}
@@ -411,7 +411,7 @@ footer .leg{margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,2
       <blockquote>"Local calmo, muito serrano."<cite>Bento · Google (en portugais)</cite></blockquote>
       <blockquote>"Local fantástico."<cite>Pedro · Google (en portugais)</cite></blockquote>
       </div>
-      <div class="carr-n"><button type="button" class="cb" id="op-ant" aria-label="Avis précédent">‹</button><button type="button" class="cb" id="op-seg" aria-label="Avis suivant">›</button></div>
+      <div class="carr-n"><button type="button" class="cb" id="op-ant" aria-label="Avis précédent">‹</button><button type="button" class="cb" id="op-seg" aria-label="Avis suivant">›</button><button type="button" class="cb cb-p" id="op-pausa" aria-pressed="false" data-on="Mettre les avis en pause" data-off="Relancer les avis" aria-label="Mettre les avis en pause" title="Mettre les avis en pause"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-pa"><rect x="7" y="6" width="3.5" height="12" rx="1"/><rect x="13.5" y="6" width="3.5" height="12" rx="1"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="ic-pl"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -532,15 +532,18 @@ if(f&&es){var d=es.dataset,ci=f.chegada,so=f.saida,hoje=new Date().toISOString()
   es.querySelector('small').textContent=d.nota}
  ['change','input'].forEach(function(ev){f.addEventListener(ev,calc)})}
 })();
-(function(){var t=document.getElementById('ops');if(!t)return;var h=document.querySelector('.hero');
+(function(){var t=document.getElementById('ops');if(!t)return;var h=document.querySelector('.hero'),pb=document.getElementById('op-pausa');
 function passo(d){var c=t.querySelector('blockquote');var w=c?c.offsetWidth+14:t.clientWidth;var fim=t.scrollLeft+t.clientWidth>=t.scrollWidth-5;
-if(d>0&&fim)t.scrollTo({left:0});else t.scrollBy({left:d*w})}
-document.getElementById('op-ant').addEventListener('click',function(){passo(-1)});document.getElementById('op-seg').addEventListener('click',function(){passo(1)});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var pausa=false,vis=false;
-['mouseenter','focusin','touchstart'].forEach(function(e){t.addEventListener(e,function(){pausa=true},{passive:true})});
-t.addEventListener('mouseleave',function(){pausa=false});
+if(d>0&&fim)t.scrollTo({left:0});else if(d<0&&t.scrollLeft<5)t.scrollTo({left:t.scrollWidth});else t.scrollBy({left:d*w})}
+var parado=matchMedia('(prefers-reduced-motion: reduce)').matches,ate=0,vis=true;
+function marca(){pb.setAttribute('aria-pressed',parado);var l=parado?pb.dataset.off:pb.dataset.on;pb.setAttribute('aria-label',l);pb.title=l}marca();
+function toque(){ate=Date.now()+8000}
+document.getElementById('op-ant').addEventListener('click',function(){toque();passo(-1)});document.getElementById('op-seg').addEventListener('click',function(){toque();passo(1)});
+pb.addEventListener('click',function(){parado=!parado;marca();if(!parado)passo(1)});
+['pointerdown','touchstart','wheel'].forEach(function(e){t.addEventListener(e,toque,{passive:true})});
+var sobre=false;t.addEventListener('mouseenter',function(){sobre=true});t.addEventListener('mouseleave',function(){sobre=false});
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(t);
-setInterval(function(){if(vis&&!pausa&&!(h&&h.classList.contains('parado'))&&!document.hidden)passo(1)},5500)})();
+setInterval(function(){if(!parado&&vis&&!sobre&&Date.now()>ate&&!(h&&h.classList.contains('parado'))&&!document.hidden)passo(1)},5000)})();
 </script>
 </body>
 </html>
