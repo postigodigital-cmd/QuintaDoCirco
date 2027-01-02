@@ -16,7 +16,7 @@ HTML_LANG = {'pt': 'pt-PT', 'en': 'en', 'fr': 'fr', 'es': 'es'}
 OG_LOCALE = {'pt': 'pt_PT', 'en': 'en_GB', 'fr': 'fr_FR', 'es': 'es_ES'}
 WA = 'https://wa.me/351919990379'
 # Contador de visitas (Cloudflare Web Analytics, sem cookies). O código é público: vai na própria página.
-VISITAS = ''
+VISITAS = '87f44599663444239c5df11bd37aaa51'
 
 
 def medir(s):
