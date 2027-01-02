@@ -15,6 +15,13 @@ PASTA = {'pt': '', 'en': 'en/', 'fr': 'fr/', 'es': 'es/'}
 HTML_LANG = {'pt': 'pt-PT', 'en': 'en', 'fr': 'fr', 'es': 'es'}
 OG_LOCALE = {'pt': 'pt_PT', 'en': 'en_GB', 'fr': 'fr_FR', 'es': 'es_ES'}
 WA = 'https://wa.me/351919990379'
+# Contador de visitas (Cloudflare Web Analytics, sem cookies). O código é público: vai na própria página.
+VISITAS = '87f44599663444239c5df11bd37aaa51'
+
+
+def medir(s):
+    return troca(s, '</body>', '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+                 "data-cf-beacon='{\"token\": \"" + VISITAS + "\"}'></script>\n</body>", 1)
 
 
 def troca(s, a, b, n=None):
@@ -140,13 +147,15 @@ def privacidade(base, lang):
 
 
 def main():
+    if not re.fullmatch(r'[0-9a-f]{32}', VISITAS):
+        raise SystemExit('Falta o código do Cloudflare Web Analytics em VISITAS')
     base = open(os.path.join(AQUI, 'base.html'), encoding='utf-8').read()
     basep = open(os.path.join(AQUI, 'privacidade.html'), encoding='utf-8').read()
     for lang, t in LINGUAS.items():
         d = os.path.join(SITE, PASTA[lang])
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(pagina_inicial(base, lang, t))
-        open(os.path.join(d, 'privacidade.html'), 'w', encoding='utf-8').write(privacidade(basep, lang))
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(medir(pagina_inicial(base, lang, t)))
+        open(os.path.join(d, 'privacidade.html'), 'w', encoding='utf-8').write(medir(privacidade(basep, lang)))
     # imagens, ícones, sitemap e robots
     img = os.path.join(SITE, 'img')
     os.makedirs(img, exist_ok=True)

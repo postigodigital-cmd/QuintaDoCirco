@@ -277,39 +277,39 @@ for i, l in enumerate(('pt', 'en', 'fr', 'es')):
 
 # Política de privacidade (corpo da página), por língua
 _P = {
-    'pt': ('Política de privacidade', 'Última atualização: dezembro de 2026', [
+    'pt': ('Política de privacidade', 'Última atualização: janeiro de 2027', [
         ('Quem é responsável pelos dados', 'A Quinta do Circo (Turismo no Espaço Rural, Registo n.º 4322), na Bouça, 6215-121 Cortes do Meio, Covilhã, é explorada por José Armando Serra dos Reis, responsável pelo tratamento dos dados pessoais recolhidos neste site. Contacto: <a href="mailto:casadocirco@gmail.com">casadocirco@gmail.com</a>.'),
         ('Que dados recolhemos e para quê', 'Quando nos envia um pedido de reserva ou nos contacta por email, WhatsApp ou telefone, recebemos o seu nome, email, telefone (se o indicar), as datas, o número de hóspedes e a mensagem que escrever. Usamos estes dados apenas para responder ao pedido e, se reservar, para gerir a estadia e cumprir as obrigações legais do alojamento, como a comunicação de hóspedes estrangeiros às autoridades.'),
         ('Durante quanto tempo', 'Os pedidos que não resultam em reserva são apagados ao fim de 12 meses. Os dados das reservas são guardados durante o tempo exigido pela lei.'),
         ('Com quem partilhamos', 'Não vendemos nem cedemos os seus dados. Só os partilhamos quando a lei o exige. O email e o WhatsApp são serviços de terceiros (Google e Meta), com as suas próprias políticas de privacidade.'),
-        ('Cookies e estatísticas', 'Este site não usa cookies de publicidade nem de seguimento.'),
+        ('Cookies e estatísticas', 'Este site não usa cookies de publicidade nem de seguimento. Para sabermos quantas visitas recebe, usamos o Cloudflare Web Analytics, um serviço da Cloudflare que funciona sem cookies. Mostra-nos apenas totais, como as páginas vistas, o país, o tipo de aparelho e o site de onde veio a visita, sem identificar ninguém.'),
         ('Os seus direitos', 'Pode pedir a qualquer momento para ver, corrigir ou apagar os seus dados, escrevendo para <a href="mailto:casadocirco@gmail.com">casadocirco@gmail.com</a>. Se considerar que os seus dados não foram bem tratados, pode apresentar queixa à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt">www.cnpd.pt</a>).'),
         ('Livro de Reclamações', 'Disponível no alojamento e em formato eletrónico em <a href="https://www.livroreclamacoes.pt">www.livroreclamacoes.pt</a>.'),
     ]),
-    'en': ('Privacy policy', 'Last updated: December 2026', [
+    'en': ('Privacy policy', 'Last updated: January 2027', [
         ('Who is responsible for your data', 'Quinta do Circo (rural tourism, registration no. 4322), Bouça, 6215-121 Cortes do Meio, Covilhã, Portugal, is run by José Armando Serra dos Reis, who is responsible for the personal data collected on this website. Contact: <a href="mailto:casadocirco@gmail.com">casadocirco@gmail.com</a>.'),
         ('What we collect and why', 'When you send a booking request or contact us by email, WhatsApp or phone, we receive your name, email, phone number (if given), dates, number of guests and your message. We use this only to reply and, if you book, to manage your stay and meet the legal duties of a holiday rental, such as registering foreign guests with the authorities.'),
         ('How long we keep it', 'Requests that do not lead to a booking are deleted after 12 months. Booking data is kept for as long as the law requires.'),
         ('Who we share it with', 'We do not sell or pass on your data. We only share it when the law requires. Email and WhatsApp are third-party services (Google and Meta) with their own privacy policies.'),
-        ('Cookies and statistics', 'This website does not use advertising or tracking cookies.'),
+        ('Cookies and statistics', 'This website does not use advertising or tracking cookies. To know how many visits it receives, we use Cloudflare Web Analytics, a Cloudflare service that works without cookies. It only shows us totals, such as pages viewed, country, type of device and the website the visit came from, without identifying anyone.'),
         ('Your rights', 'You can ask at any time to see, correct or delete your data by writing to <a href="mailto:casadocirco@gmail.com">casadocirco@gmail.com</a>. You may also complain to the Portuguese data protection authority, CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>).'),
         ('Complaints book', 'Available at the property and online at <a href="https://www.livroreclamacoes.pt">www.livroreclamacoes.pt</a>.'),
     ]),
-    'fr': ('Politique de confidentialité', 'Dernière mise à jour : décembre 2026', [
+    'fr': ('Politique de confidentialité', 'Dernière mise à jour : janvier 2027', [
         ('Responsable des données', 'La Quinta do Circo (tourisme rural, enregistrement n° 4322), Bouça, 6215-121 Cortes do Meio, Covilhã, Portugal, est exploitée par José Armando Serra dos Reis, responsable du traitement des données personnelles collectées sur ce site. Contact : <a href="mailto:casadocirco@gmail.com">casadocirco@gmail.com</a>.'),
         ('Données collectées et finalités', 'Lorsque vous envoyez une demande de réservation ou nous contactez par email, WhatsApp ou téléphone, nous recevons votre nom, votre email, votre téléphone (si vous l’indiquez), les dates, le nombre de personnes et votre message. Nous les utilisons uniquement pour vous répondre et, si vous réservez, pour gérer le séjour et respecter les obligations légales de l’hébergement, comme la déclaration des hôtes étrangers aux autorités.'),
         ('Durée de conservation', 'Les demandes sans réservation sont effacées au bout de 12 mois. Les données des réservations sont conservées pendant la durée exigée par la loi.'),
         ('Partage', 'Nous ne vendons ni ne cédons vos données. Nous ne les partageons que si la loi l’exige. L’email et WhatsApp sont des services tiers (Google et Meta) avec leurs propres politiques de confidentialité.'),
-        ('Cookies et statistiques', 'Ce site n’utilise pas de cookies publicitaires ni de suivi.'),
+        ('Cookies et statistiques', 'Ce site n’utilise pas de cookies publicitaires ni de suivi. Pour connaître le nombre de visites, nous utilisons Cloudflare Web Analytics, un service de Cloudflare qui fonctionne sans cookies. Il ne nous montre que des totaux, comme les pages vues, le pays, le type d’appareil et le site d’où vient la visite, sans identifier personne.'),
         ('Vos droits', 'Vous pouvez à tout moment demander l’accès, la rectification ou l’effacement de vos données en écrivant à <a href="mailto:casadocirco@gmail.com">casadocirco@gmail.com</a>. Vous pouvez aussi saisir l’autorité portugaise de protection des données, la CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>).'),
         ('Livre de réclamations', 'Disponible sur place et en ligne sur <a href="https://www.livroreclamacoes.pt">www.livroreclamacoes.pt</a>.'),
     ]),
-    'es': ('Política de privacidad', 'Última actualización: diciembre de 2026', [
+    'es': ('Política de privacidad', 'Última actualización: enero de 2027', [
         ('Responsable de los datos', 'La Quinta do Circo (turismo rural, registro n.º 4322), Bouça, 6215-121 Cortes do Meio, Covilhã, Portugal, está explotada por José Armando Serra dos Reis, responsable del tratamiento de los datos personales recogidos en este sitio. Contacto: <a href="mailto:casadocirco@gmail.com">casadocirco@gmail.com</a>.'),
         ('Qué datos recogemos y para qué', 'Cuando nos envía una solicitud de reserva o nos contacta por email, WhatsApp o teléfono, recibimos su nombre, email, teléfono (si lo indica), las fechas, el número de huéspedes y su mensaje. Los usamos solo para responder y, si reserva, para gestionar la estancia y cumplir las obligaciones legales del alojamiento, como comunicar los huéspedes extranjeros a las autoridades.'),
         ('Durante cuánto tiempo', 'Las solicitudes que no terminan en reserva se borran a los 12 meses. Los datos de las reservas se guardan durante el tiempo que exige la ley.'),
         ('Con quién los compartimos', 'No vendemos ni cedemos sus datos. Solo los compartimos cuando la ley lo exige. El email y WhatsApp son servicios de terceros (Google y Meta), con sus propias políticas de privacidad.'),
-        ('Cookies y estadísticas', 'Este sitio no usa cookies de publicidad ni de seguimiento.'),
+        ('Cookies y estadísticas', 'Este sitio no usa cookies de publicidad ni de seguimiento. Para saber cuántas visitas recibe, usamos Cloudflare Web Analytics, un servicio de Cloudflare que funciona sin cookies. Solo nos muestra totales, como las páginas vistas, el país, el tipo de dispositivo y el sitio de donde viene la visita, sin identificar a nadie.'),
         ('Sus derechos', 'Puede pedir en cualquier momento ver, corregir o borrar sus datos escribiendo a <a href="mailto:casadocirco@gmail.com">casadocirco@gmail.com</a>. También puede reclamar ante la autoridad portuguesa de protección de datos, la CNPD (<a href="https://www.cnpd.pt">www.cnpd.pt</a>).'),
         ('Libro de reclamaciones', 'Disponible en el alojamiento y en línea en <a href="https://www.livroreclamacoes.pt">www.livroreclamacoes.pt</a>.'),
     ]),

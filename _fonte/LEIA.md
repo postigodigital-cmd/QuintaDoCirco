@@ -12,3 +12,7 @@
 - Estimativa no pedido de reserva (noites × preço por hóspedes + limpeza + animal), com a estadia mínima; segue no email/WhatsApp.
 - Velocidade: fotografia do topo pedida primeiro e recortada para telemóvel, JPEG progressivo, logótipo pequeno, 2.ª foto do topo e fundo da Bouça carregados depois. Lighthouse telemóvel 92 (antes 77), computador 99; acessibilidade 100.
 - Fora, de propósito: instalar no telemóvel e notificações (não é sítio a que se volte muitas vezes), avisos e calendário de eventos.
+
+## Contador de visitas (janeiro de 2027)
+- Cloudflare Web Analytics em todas as páginas, sem cookies. O código está em `VISITAS`, no `gerar.py`; o texto está na política de privacidade das 4 línguas.
+- Os números veem-se no painel da Cloudflare. Não entram no ficheiro semanal do Demos, que é público.
